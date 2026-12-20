@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AOV META — Tác Chiến Sa Hải (Giáng Sinh) & Bảng Phân Bậc 18/12/2026</title>
+  <title>AOV META — Tác Chiến Sa Hải (Giáng Sinh) & Biên Niên Sử Athanor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -337,6 +337,7 @@
       display: flex; align-items: center; gap: 8px;
       background: rgba(251, 211, 102, 0.12); border: 1px solid var(--accent-gold);
       padding: 7px 12px; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition);
+      font-size: 13.5px;
     }
     .suggestion-chip:hover { background: rgba(251, 211, 102, 0.24); }
 
@@ -361,7 +362,7 @@
     }
 
     /* ==========================================
-       VI. TIER LIST (T0 - T4 CHUẨN IN-GAME 18/12/2026)
+       VI. TIER LIST, HIỆU ỨNG, DATA HUB & LORE
        ========================================== */
     .tier-guide-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
     .tier-guide-card { padding: 12px; font-size: 12px; color: var(--text-muted); }
@@ -404,6 +405,35 @@
     .bar-label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 4px; }
     .bar-track { height: 11px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-gold), var(--success)); border-radius: 99px; }
+
+    /* Biên niên sử Lore */
+    .lore-container { padding: 24px; margin-bottom: 22px; }
+    .lore-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .lore-chapter-box {
+      background: rgba(15, 22, 32, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .lore-chapter-box h3 { color: var(--accent-gold); font-size: 23px; margin-bottom: 8px; }
+    .lore-chapter-box p { color: var(--text-primary); font-size: 14.5px; margin-bottom: 10px; }
+    .lore-chapter-box ul { padding-left: 20px; color: var(--text-muted); font-size: 14px; }
+    .lore-chapter-box li { margin-bottom: 6px; }
+    .lore-highlight {
+      display: inline-block; margin-top: 8px; padding: 6px 12px;
+      background: rgba(90, 200, 250, 0.12); border-left: 3px solid var(--info);
+      border-radius: 6px; font-size: 13.5px; color: var(--info);
+    }
+    .lore-relations-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px;
+    }
+    .lore-rel-card {
+      padding: 14px 16px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border-subtle); border-radius: var(--radius-md);
+    }
+    .lore-rel-card h4 { font-size: 16px; color: var(--accent-gold); margin-bottom: 6px; }
+    .lore-rel-card p { font-size: 13.5px; color: var(--text-muted); margin-bottom: 0; }
 
     /* ==========================================
        VII. NHẬT KÝ TRẬN ĐẤU (MATCH LOG)
@@ -463,6 +493,7 @@
       .draft-arena { grid-template-columns: 1fr; }
       .ai-report-grid { grid-template-columns: 1fr; text-align: center; }
       .tier-guide-grid { grid-template-columns: repeat(2, 1fr); }
+      .lore-relations-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -520,7 +551,7 @@
         <div class="hero-actions">
           <button type="button" class="btn-gold" onclick="switchPage('draft')">⚔️ LUYỆN DRAFT VỚI MÁY NGAY</button>
           <button type="button" class="btn-outline" onclick="switchPage('tierlist')">📊 XEM PHÂN BẬC T0–T4 (18/12)</button>
-          <button type="button" class="btn-outline" onclick="switchPage('matchlog')">📓 MỞ NHẬT KÝ TRẬN ĐẤU</button>
+          <button type="button" class="btn-outline" onclick="switchPage('datahub')">📜 ĐỌC BIÊN NIÊN SỬ LORE</button>
         </div>
       </div>
 
@@ -595,9 +626,9 @@
 
         <div class="glass-panel explore-card">
           <div>
-            <div class="explore-thumb">📊</div>
+            <div class="explore-thumb">📜</div>
             <h4>DỮ LIỆU & LORE</h4>
-            <p>Số liệu Thắng / Pick / Ban thực tế ngày 18/12/2026 và cốt truyện.</p>
+            <p>Số liệu Thắng/Pick/Ban 18/12 và toàn bộ Biên niên sử Athanor đến 11/2026.</p>
           </div>
           <button type="button" class="btn-gold" onclick="switchPage('datahub')">XEM CHI TIẾT</button>
         </div>
@@ -776,7 +807,7 @@
       </div>
     </section>
 
-    <!-- ================= TAB 5: TRẠM DỮ LIỆU (18/12/2026) & LORE ================= -->
+    <!-- ================= TAB 5: TRẠM DỮ LIỆU (18/12/2026) & BIÊN NIÊN SỬ LORE ================= -->
     <section id="page-datahub" class="page-section">
       <h2 class="section-title">📈 TRẠM DỮ LIỆU <span>(THỐNG KÊ ĐẤU HẠNG 18/12/2026)</span></h2>
       <div class="meta-analysis-grid">
@@ -808,14 +839,45 @@
         </div>
       </div>
 
-      <h2 class="section-title">📜 GÓC LỊCH SỬ & <span>CỐT TRUYỆN ATHANOR</span></h2>
-      <div class="glass-panel meta-card">
-        <h3>SƠ ĐỒ MỐI QUAN HỆ TƯƠNG QUAN</h3>
-        <p>Khám phá mối liên kết giữa các vị tướng nổi bật mùa Giáng sinh: cuộc đối đầu giữa <strong>Hayate</strong> & <strong>Airi</strong> tại Đảo Sương Mù, liên minh Rừng Chạng Vạng của <strong>Aya</strong> & <strong>Fennik</strong>, và chiến tuyến Lâu Đài Khởi Nguyên của <strong>Butterfly</strong> & <strong>Valhein</strong>.</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
-          <span class="suggestion-chip">❄️ Tác chiến sa hải: Phiên bản Giáng sinh (10/12 – 12/01)</span>
-          <span class="suggestion-chip">🦊 Aya ↔ Fennik: Đồng minh Rừng Chạng Vạng</span>
-          <span class="suggestion-chip">⚔️ Hayate ↔ Airi: Kỳ phùng địch thủ Đảo Sương Mù</span>
+      <!-- GÓC LỊCH SỬ & BIÊN NIÊN SỬ ATHANOR (CẬP NHẬT THEO VIDEO CỐT TRUYỆN CHÍNH) -->
+      <h2 class="section-title">📜 BIÊN NIÊN SỬ ATHANOR <span>(TOÀN BỘ CỐT TRUYỆN CHÍNH ĐẾN 11/2026)</span></h2>
+      <div class="glass-panel gold-border lore-container">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <p style="color: var(--text-muted); font-size: 14px;">
+            Hơn 1.000 năm chiến tranh tại Athanor bắt đầu từ một câu hỏi về <strong>"Tự do"</strong> trong lớp học trên núi Orphean cho đến Đại chiến Vết Nứt Thời Không tháng 11/2026.
+          </p>
+          <a href="https://www.youtube.com/watch?v=aNO--unWHyc" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none; font-size:12.5px;">▶️ XEM VIDEO GỐC (24 PHÚT)</a>
+        </div>
+
+        <div class="lore-tabs" id="loreTabsBar">
+          <button type="button" class="btn-gold" data-lore="0" onclick="switchLoreChapter(0)">CHƯƠNG 1: LỚP HỌC ORPHEAN</button>
+          <button type="button" class="btn-outline" data-lore="1" onclick="switchLoreChapter(1)">CHƯƠNG 2: GIẤC NGỦ 1.000 NĂM</button>
+          <button type="button" class="btn-outline" data-lore="2" onclick="switchLoreChapter(2)">CHƯƠNG 3: THẾ LỰC LOÀI NGƯỜI</button>
+          <button type="button" class="btn-outline" data-lore="3" onclick="switchLoreChapter(3)">CHƯƠNG 4: VOLKATH HỒI SINH</button>
+          <button type="button" class="btn-outline" data-lore="4" onclick="switchLoreChapter(4)">CHƯƠNG 5: BRIGHT & HỒN TRỤ</button>
+          <button type="button" class="btn-outline" data-lore="5" onclick="switchLoreChapter(5)">CHƯƠNG 6: ĐẠI CHIẾN VẾT NỨT (2026)</button>
+        </div>
+
+        <div class="lore-chapter-box" id="loreChapterContent"></div>
+
+        <h3 style="color: var(--accent-gold); font-size: 21px; margin-top: 8px;">🕸️ SƠ ĐỒ MỐI QUAN HỆ & EASTER EGGS TƯƠNG QUAN</h3>
+        <div class="lore-relations-grid">
+          <div class="lore-rel-card">
+            <h4>🎓 Lớp Học Núi Orphean (Nguồn Cơn 1.000 Năm)</h4>
+            <p><strong>Thầy Edras</strong> giảng dạy <strong>Ilumia, Marja, Kahlii, Veera, Maloch, Volkath</strong>. Volkath giết thầy lập Vực Hỗn Mang; Ilumia lên thay rồi ném Marja vào ngục vì tư thù tình cảm.</p>
+          </div>
+          <div class="lore-rel-card">
+            <h4>💔 Tình Yêu, Phản Bội & Ký Ức</h4>
+            <p><strong>Volkath ↔ Marja</strong> (mảnh linh hồn từ nụ hôn giúp hồi sinh sau 1.000 năm) • <strong>Veera ↔ Maloch</strong> (cặp đôi chúa tể Vực Hỗn Mang) • <strong>Allain ↔ Butterfly</strong> (mất trí nhớ khi rời Hội Ám Hoàng) • <strong>Hayate ↔ Airi</strong> (từ anh em thành đối thủ).</p>
+          </div>
+          <div class="lore-rel-card">
+            <h4>🔥 Thầy Trò & Sức Mạnh Kế Thừa</h4>
+            <p><strong>Edras → Bright</strong> (truyền ánh sáng cuối cùng) • <strong>Payna → Helen</strong> (Payna hy sinh dưới tay Veera, để lại bộ kỹ năng cho học trò) • <strong>Aleister → Tulen</strong> (thầy không dạy nhưng trò tự học giỏi hơn) • <strong>Lorion → D'Arcy</strong> (trò đánh bại thầy).</p>
+          </div>
+          <div class="lore-rel-card">
+            <h4>🌌 Tuyến Truyện Vết Nứt Thời Không (2026)</h4>
+            <p><strong>Evita</strong> (ma tộc thời cổ thần <strong>Oru</strong> ẩn trong dây chuyền) chiếm thân xác <strong>Violet</strong> mở Vết Nứt tại Tổ Thụ. <strong>Tamyn</strong> muốn giết Violet để kết thúc, đối đầu <strong>Zata, Laville, Rouie, Teeri, Allain, Butterfly</strong> trước khi <strong>Edras</strong> trở lại giải cứu cùng <strong>Helen</strong>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -939,9 +1001,9 @@
     Dự án <strong>AOV META (Tác Chiến Sa Hải — Giáng Sinh • 18/12/2026)</strong> • Nhóm 4 — Lớp 10.2 (Thịnh, Hưng, Hùng, Khang, Nhân, Kevin)
   </footer>
 
-  <!-- ================= JAVASCRIPT LOGIC (CHUẨN 18/12/2026) ================= -->
+  <!-- ================= JAVASCRIPT LOGIC ĐẦY ĐỦ ================= -->
   <script>
-    // 1. DỮ LIỆU TƯỚNG CHI TIẾT (CẬP NHẬT 18/12/2026 TỪ TƯ LIỆU)
+    // 1. DỮ LIỆU TƯỚNG CHI TIẾT (CẬP NHẬT 18/12/2026)
     const HEROES = [
       // === T0 ===
       { id: 'toro', name: 'Toro', role: 'Tank', tier: 'T0', trend: '', dmg: 'AD', cc: 'Hất tung / Miễn khống', color: '#ca6702', counters: ['natalya', 'yue', 'violet'], synergy: ['hayate', 'valhein', 'fennik'], powerSpike: 'Mọi giai đoạn', skillDesc: '[T0 • WR 49,36% | Pick 21,90% | Ban 6,74%] Đỡ đòn trâu bò bậc nhất với nội tại miễn khống chế khi tung chiêu.' },
@@ -972,7 +1034,7 @@
       { id: 'grakk', name: 'Grakk', role: 'Support', tier: 'T1', trend: '', dmg: 'AP', cc: 'Kéo / Hút diện rộng', color: '#6d597a', counters: ['natalya', 'telannas', 'yue'], synergy: ['natalya', 'raz', 'valhein'], powerSpike: 'Mọi giai đoạn', skillDesc: '[T1 • WR 49,34% | Pick 12,46% | Ban 34,14%] Xích Ma Quái kéo chủ lực địch tạo lợi thế đầu trận.' },
       { id: 'elsu', name: 'Elsu', role: 'Carry', tier: 'T1', trend: '', dmg: 'AD', cc: 'Đặt mắt tầm nhìn', color: '#2b9348', counters: ['valhein', 'violet'], synergy: ['gildur', 'yue'], powerSpike: 'Đầu & Giữa trận', skillDesc: '[T1 • WR 47,93% | Pick 15,65% | Ban 21,75%] Viễn Trình Kích bắn tỉa tầm xa và kiểm soát tầm nhìn tuyệt đối.' },
       { id: 'telannas', name: "Tel'Annas", role: 'Carry', tier: 'T1', trend: '', dmg: 'AD', cc: 'Làm chậm / Choáng', color: '#80b918', counters: ['toro', 'grakk'], synergy: ['toro', 'dolia'], powerSpike: 'Cuối trận', skillDesc: '[T1 • WR 50,81% | Pick 18,28% | Ban 1,45%] Tầm bắn siêu xa, xả sát thương hỗn hợp cuối trận cực gắt.' },
-      { id: 'edras', name: 'Edras', role: 'Fighter', tier: 'T1', trend: '', dmg: 'AD', cc: 'Hất tung / Càn lướt', color: '#4cc9f0', counters: ['arthur', 'florentino'], synergy: ['dolia', 'aya'], powerSpike: 'Giữa & Cuối trận', skillDesc: '[T1 • WR 50,98% | Pick 17,29% | Ban 13,24%] Đấu sĩ toàn diện đang rất được ưa chuộng ở bậc T1.' },
+      { id: 'edras', name: 'Edras', role: 'Fighter', tier: 'T1', trend: '', dmg: 'AD', cc: 'Hất tung / Càn lướt', color: '#4cc9f0', counters: ['arthur', 'florentino'], synergy: ['dolia', 'aya'], powerSpike: 'Giữa & Cuối trận', skillDesc: '[T1 • WR 50,98% | Pick 17,29% | Ban 13,24%] Bậc thầy núi Orphean mang sức mạnh cân bằng Quang Minh & Hắc Ám.' },
 
       // === T2 nổi bật ===
       { id: 'erin', name: 'Erin', role: 'Carry', tier: 'T2', trend: '', dmg: 'MIX', cc: 'Làm chậm', color: '#f4a261', counters: ['hayate', 'violet'], synergy: ['toro', 'dolia'], powerSpike: 'Giữa & Cuối trận', skillDesc: '[T2 • WR 53,32% | Pick 12,04% | Ban 2,66%] Xạ thủ sát thương hỗn hợp có tỷ lệ thắng cực cao.' },
@@ -1047,6 +1109,93 @@
       ]
     };
 
+    // 3. DỮ LIỆU BIÊN NIÊN SỬ LORE (6 CHƯƠNG TỪ VIDEO CỐT TRUYỆN CHÍNH)
+    const LORE_CHAPTERS = [
+      {
+        title: 'CHƯƠNG 1: THỜI ĐẠI THƯỢNG CỔ & LỚP HỌC NÚI ORPHEAN',
+        intro: 'Khởi nguyên của Athanor là cuộc chiến giữa hai cổ thần: Ánh Sáng (Diyas) và Bóng Tối (Oru) khi nghi thức Hồn Trụ bị phản bội. Oru trọng thương chìm vào giấc ngủ, còn ma tộc thời cũ chỉ sót lại Evita ẩn mình trong một sợi dây chuyền.',
+        points: [
+          'Tháp Quang Minh ban hành "Nghị định Ánh sáng và Trật tự", đưa các Á thần lên núi Orphean để thầy <strong>Edras</strong> giảng dạy. Lớp học gồm 3 học trò cưng <strong>Ilumia, Marja, Kahlii</strong> cùng <strong>Veera, Maloch</strong> và tù binh thiên tài <strong>Volkath</strong>.',
+          '<strong>Bước ngoặt:</strong> Volkath hỏi Edras: <em>"Tự do là quyền từ chối cái mình không muốn, vậy em từ chối thầy có được không?"</em> — Edras chỉ đáp cậu cần học thêm.',
+          '<strong>Marja</strong> đem lòng yêu Volkath nên giúp cậu vượt Ngục Huyễn Tưởng tìm sức mạnh vực sâu; <strong>Kahlii</strong> thất vọng trước lời giải thích về đau khổ của nhân loại nên học cả ánh sáng lẫn bóng tối; <strong>Veera & Maloch</strong> đi theo Volkath.',
+          'Trước khi rời đi, Volkath hôn Marja và bí mật cất lại <strong>một mảnh linh hồn</strong> trong người cô. Chiến tranh bùng nổ: <strong>Edras chết dưới tay học trò</strong>, Volkath rơi xuống lập nên <strong>Vực Hỗn Mang</strong>.'
+        ],
+        note: '💡 Ghi nhớ sợi dây chuyền chứa Evita và mảnh linh hồn Volkath trong người Marja — cả hai sẽ xoay chuyển toàn bộ lịch sử 1.000 năm sau!'
+      },
+      {
+        title: 'CHƯƠNG 2: CUỘC XÂM LƯỢC THỨ NHẤT & GIẤC NGỦ 1.000 NĂM',
+        intro: 'Sau cái chết của Edras, Ilumia (người từng đứng thứ hai trong lớp và cũng thầm thích Volkath) lên nắm quyền Tháp Quang Minh.',
+        points: [
+          'Việc đầu tiên của <strong>Ilumia</strong> là xử tội <strong>Marja</strong> thông đồng với Volkath, tước sạch phép thuật và ném cô xuống ngục cho giun bóng tối gặm nhấm.',
+          'Trong lúc Marja bị giam, <strong>Volkath</strong> dẫn quân cùng <strong>Veera, Maloch, Kahlii</strong> tấn công Athanor, suýt chiếm trọn thế giới cho đến khi đụng độ Rừng Chạng Vạng.',
+          'Nữ hoàng Tinh Linh <strong>Tel\'Annas</strong> mượn sức mạnh Tổ Thụ bắn một mũi tên kết liễu Volkath, khiến quân Vực Hỗn Mang rút chạy.',
+          'Trước lúc chết, Volkath xả toàn bộ hắc ám vào người Tel\'Annas, buộc bà phải <strong>tự phong ấn ngủ suốt 1.000 năm</strong>. Marja nhờ mảnh hồn thoát ngục muộn, chạy về chỉ thấy bia mộ nên thả giun bóng tối tàn phá Rừng Chạng Vạng suốt 100 năm.'
+        ],
+        note: '🏹 Thầy tử trận, chúa tể ngã xuống, nữ hoàng chìm vào giấc ngủ — cuộc xâm lược thứ nhất khép lại nhưng mầm họa vẫn còn.'
+      },
+      {
+        title: 'CHƯƠNG 3: SỰ TRỖI DẬY CỦA LOÀI NGƯỜI & CÁC THẾ LỰC MỚI',
+        intro: 'Dưới Vực Hỗn Mang, Maloch giữ ghế chúa tể trên danh nghĩa còn Veera trở thành Nữ hoàng Bóng đêm giật dây mọi kế hoạch tuyển quân.',
+        points: [
+          '<strong>Veera</strong> chiêu mộ <strong>Natalya</strong> (người giải thoát bộ tộc khỏi lời nguyền ký sinh của Tháp), giết và thu phục linh hồn danh tướng <strong>Arduin</strong>, đồng thời lôi kéo quân sư <strong>Aleister</strong> (khiến <strong>Tulen</strong> được Ilumia chọn lên thay).',
+          '<strong>Loài người:</strong> <strong>Arthur</strong> lập Lâu Đài Khởi Nguyên đẩy lùi quỷ; <strong>Yorn</strong> thành thủ lĩnh kỵ sĩ nhờ lời tiên tri của <strong>Jinna</strong>. Nội chiến Norman – Okka khiến danh tướng bất bại <strong>Nakroth</strong> bị quý tộc hãm hại, bỏ xuống vực và kết bạn với <strong>Zephys</strong>.',
+          '<strong>Ma Pháp Nghị Viện Carano:</strong> <strong>Sephera, Dirak, D\'Arcy</strong> tách khỏi Tháp để cứu các pháp sư bị vu oan. D\'Arcy đánh bại thầy cũ là <strong>Lorion</strong> rồi bị kẹt trong khe nứt không gian (thoát ra nhờ mảnh hồn Volkath).',
+          'Ở giữa các phe lớn xuất hiện <strong>Hội Ám Hoàng</strong> của <strong>Quillen</strong> — nơi cưu mang <strong>Allain</strong> bị mất sạch ký ức sau khi cứu <strong>Butterfly</strong>.'
+        ],
+        note: '⚡ Cậu bé <strong>Eland\'orr</strong> trong Rừng Chạng Vạng cũng vô tình làm vỡ Đèn Linh Hồn lọc hắc ám, khiến Tel\'Annas chìm sâu hơn vào giấc ngủ.'
+      },
+      {
+        title: 'CHƯƠNG 4: THỜI ĐẠI VUA THANE & SỰ HỒI SINH CỦA VOLKATH',
+        intro: 'Nhiều thế kỷ sau, Thane trở thành vua nước Norman cùng Astrid, Valhein và gián điệp Raz (được Lauriel chữa khỏi lời nguyền của Preyta). Thế nhưng chiến tranh lại ập đến từ mọi hướng.',
+        points: [
+          '<strong>Sa mạc Helios:</strong> Đại tư tế <strong>Azzen\'Ka</strong> bị phản bội nên quay về chôn vùi cả đế chế xuống cát; hoàng tử <strong>Murad</strong> mang thần khí thời gian trốn thoát.',
+          '<strong>Rừng Chạng Vạng:</strong> <strong>Mganga</strong> lừa <strong>Lindis</strong> khiến chị gái Luna phải nhập hồn hy sinh cứu em; quân Maloch tràn lên, <strong>Veera</strong> hạ sát <strong>Payna</strong> (truyền sức mạnh lại cho học trò <strong>Helen</strong>). <strong>Tel\'Annas</strong> phá phong ấn tỉnh dậy, còn <strong>Airi</strong> chém đứt cánh Maloch.',
+          '<strong>Đảo Sương Mù:</strong> Bất mãn vì giao ước bất công với Tháp Quang Minh, <strong>Hayate</strong> hợp tác với Veera và Mganga phá đền tổ, mang theo mảnh hồn rồng cổ đại.',
+          '<strong>Volkath hồi sinh:</strong> Nhờ mảnh hồn trong người <strong>Marja</strong>, mảnh hồn ám ảnh <strong>Errol</strong> và sức mạnh từ <strong>Hayate</strong>, Volkath sống lại sau 1.000 năm. Maloch lập tức nhường lại ngai vàng chúa tể!'
+        ],
+        note: '👑 Trên núi Orphean, ánh sáng suy yếu khiến nội bộ Tháp Quang Minh phản đối Ilumia, buộc bà gọi sao rơi dập tắt cuộc nổi loạn.'
+      },
+      {
+        title: 'CHƯƠNG 5: BRIGHT, LORION & ÂM MƯU HỒN TRỤ',
+        intro: 'Linh hồn thầy Edras lang thang tìm chân lý đã gặp cậu bé 6 tuổi tên Bright ở Okka, cho cậu xem toàn bộ lịch sử đau thương của Athanor.',
+        points: [
+          '<strong>Bright</strong> tuyên bố không cần đi tìm chân lý nữa mà phải <em>tự tạo ra chân lý</em>. Edras trao phần ánh sáng cuối cùng cho cậu rồi tan biến.',
+          '<strong>Lorion</strong> tái sinh từ một mảnh ma thạch hắc ám mang đầy đủ ký ức và phép thuật, bẫy Dirak, đốt cháy thành Carano và vẽ vòng phép quanh Tân Liên Hiệp để tạo Vực Hỗn Mang thứ hai.',
+          'Để kích hoạt <strong>Hồn Trụ</strong>, Lorion bắt cóc <strong>Violet</strong> — người mang huyết mạch thượng cổ và tình cờ giữ <strong>sợi dây chuyền chứa Evita</strong> từ thời truy lùng pháp sư hắc ám.',
+          '<strong>Bright</strong> cùng nhóm <strong>Zata, Laville, Rouie</strong> xông vào giải cứu. Bright đánh thắng Lorion và cứu được Violet, nhưng Lorion cười lớn vì Hồn Trụ đã kịp kích hoạt!'
+        ],
+        note: '🔗 Violet được cứu an toàn và thành bạn thân của Bright, nhưng mối họa Evita bên trong sợi dây chuyền vẫn chưa được giải quyết.'
+      },
+      {
+        title: 'CHƯƠNG 6: ĐẠI CHIẾN VẾT NỨT THỜI KHÔNG (2025 – 11/2026)',
+        intro: 'Cao trào mới nhất của cốt truyện Liên Quân Mobile kéo dài từ cuối năm 2025 đến trận quyết chiến tháng 11/2026.',
+        points: [
+          '<strong>Cuối 2025:</strong> Nghi lễ nuốt sức mạnh thần của Azzen\'Ka vô tình kéo <strong>Edras</strong> trở lại nhân gian với cả sức mạnh Quang Minh lẫn Hắc Ám, đứng ở thế cân bằng.',
+          '<strong>Tháng 7 – 9/2026:</strong> <strong>Tamyn</strong> bước ra từ cấm địa dưới chân núi Orphean. Cùng lúc đó, <strong>Evita</strong> thức tỉnh, chiếm thân xác <strong>Violet</strong> nhằm mở <strong>Vết Nứt Thời Không</strong> tại Tổ Thụ để đánh thức cổ thần bóng tối <strong>Oru</strong>.',
+          '<strong>Nội chiến phe mình:</strong> Tamyn đòi giết Violet để chấm dứt thảm họa, khiến <strong>Zata, Laville, Rouie, Teeri, Allain, Butterfly</strong> phải đứng ra chặn đường để bảo vệ đồng đội.',
+          '<strong>Tháng 10 – 11/2026 (Biển Hoa):</strong> Evita hoàn tất nghi thức mở vết nứt. <strong>Helen</strong> liều mạng giữ vết nứt còn mọi người chống đàn quái khổng lồ cho đến khi <strong>Edras</strong> xuất hiện, quét sạch quái vật bằng một chiêu và cứu <strong>Violet</strong> trở về.'
+        ],
+        note: '🌌 Vết Nứt Thời Không vẫn chưa vá hẳn được, Evita vẫn còn sống và cổ thần Oru từ đầu truyện vẫn đang say ngủ... Chương tiếp theo vẫn đang chờ mở ra!'
+      }
+    ];
+
+    function switchLoreChapter(idx) {
+      const ch = LORE_CHAPTERS[idx];
+      if (!ch) return;
+      document.querySelectorAll('#loreTabsBar button').forEach(btn => {
+        const isAct = Number(btn.dataset.lore) === idx;
+        btn.className = isAct ? 'btn-gold' : 'btn-outline';
+      });
+      const box = document.getElementById('loreChapterContent');
+      if (!box) return;
+      box.innerHTML = `
+        <h3>${ch.title}</h3>
+        <p>${ch.intro}</p>
+        <ul>${ch.points.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="lore-highlight">${ch.note}</div>
+      `;
+    }
+
     const ROLE_SLOTS = ['Tà Thần', 'Đi Rừng', 'Đường Giữa', 'Xạ Thủ', 'Trợ Thủ'];
 
     let draftState = {
@@ -1060,7 +1209,7 @@
       aiBattleMode: false
     };
 
-    // 3. ĐIỀU HƯỚNG & TOAST
+    // 4. ĐIỀU HƯỚNG & TOAST
     function showToast(msg) {
       const toast = document.getElementById('mlToast');
       if (!toast) return;
@@ -1085,7 +1234,7 @@
       if (navLinks) navLinks.classList.toggle('mobile-open');
     }
 
-    // 4. DRAFT HELPER + LUYỆN DRAFT VỚI MÁY (3 ĐỘ KHÓ)
+    // 5. DRAFT HELPER + LUYỆN DRAFT VỚI MÁY (3 ĐỘ KHÓ)
     function renderDraftBoard() {
       renderTeamSlots('enemy', 'enemyPickSlots', 'enemyBanSlots', 'enemyCount');
       renderTeamSlots('ally', 'allyPickSlots', 'allyBanSlots', 'allyCount');
@@ -1404,7 +1553,7 @@
       renderDraftBoard();
     }
 
-    // 5. LƯU, CHIA SẺ ĐỘI HÌNH BẰNG MÃ & BÌNH CHỌN
+    // 6. LƯU, CHIA SẺ ĐỘI HÌNH BẰNG MÃ & BÌNH CHỌN
     const SHARED_COMP_KEY = 'aovmeta_shared_comps_v2';
     let sharedComps = [];
 
@@ -1493,7 +1642,7 @@
       }).join('');
     }
 
-    // 6. TIER LIST (T0 - T4) & MODAL TƯỚNG
+    // 7. TIER LIST (T0 - T4) & MODAL TƯỚNG
     function setTierRoleFilter(role, btnEl) {
       draftState.tierRoleFilter = role;
       document.querySelectorAll('#tierRoleFilterGroup .filter-chip').forEach(b => b.classList.remove('active'));
@@ -1571,7 +1720,7 @@
 
     function closeHeroModal() { document.getElementById('heroModal').classList.remove('open'); }
 
-    // 7. TỪ ĐIỂN HIỆU ỨNG
+    // 8. TỪ ĐIỂN HIỆU ỨNG
     const EFFECTS_DATA = {
       cc: [
         { icon: '❄️', name: 'Hất Tung Trượt Tuyết (0,2s)', desc: 'Hiệu ứng mới mùa Tác chiến sa hải Giáng sinh khi va chạm hoặc chủ động phóng xe trượt tuyết trúng tướng địch.' },
@@ -1606,7 +1755,7 @@
       `).join('');
     }
 
-    // 8. NHẬT KÝ TRẬN ĐẤU (FULL SPEC FR-01 -> FR-06)
+    // 9. NHẬT KÝ TRẬN ĐẤU (FULL SPEC FR-01 -> FR-06)
     const MATCH_STORAGE_KEY = 'aovmeta_match_logs_v1';
     let matchLogs = [];
     let selectedMatchResult = '';
@@ -1831,11 +1980,12 @@
       renderMatchHistory();
     }
 
-    // 9. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
+    // 10. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG
     window.addEventListener('DOMContentLoaded', () => {
       renderDraftBoard();
       renderTierList();
       switchEffectTab('cc');
+      switchLoreChapter(0);
       loadSharedComps();
       renderSharedComps();
       populateMatchLogSelects();
