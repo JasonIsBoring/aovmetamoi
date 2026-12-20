@@ -32,4 +32,3 @@
 | 3 | **Hùng** | Từ điển Hiệu ứng, 4 thẻ KPI & Lịch sử trận, Bộ lọc Thắng/Thua, Nạp trận mẫu & Xóa hết |
 | 4 | **Khang** | Tối ưu giao diện Mobile Responsive (390px/1280px), Kiểm thử luồng & Console 0 lỗi |
 | 5 | **Nhân** | Rà soát Spec, Draft Helper & AI, Lưu trữ `localStorage`, thuật toán `classifyTeamComp` & Winrate |
-| 6 | **Kevin** | Nhãn trạng thái & đồng bộ Dark Mode Glassmorphism, Xóa trận lẻ cập nhật KPI/Winrate, Test mobile |
